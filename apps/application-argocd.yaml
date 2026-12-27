@@ -113,11 +113,20 @@ spec:
           livenessProbe:
             httpGet:
               path: /healthz
-              port: 8084
+              port: metrics
             initialDelaySeconds: 60
             periodSeconds: 30
             timeoutSeconds: 5
             failureThreshold: 6
+
+          readinessProbe:
+            httpGet:
+              path: /healthz?full=true
+              port: 8084
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
 
           serviceAccount:
             create: true
