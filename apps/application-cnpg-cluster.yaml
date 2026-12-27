@@ -26,7 +26,7 @@ spec:
             podSecurityContext:
               fsGroupChangePolicy: 'OnRootMismatch'
             instances: 1
-            imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.5-0.3.0
+            imageName: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
             roles:
               - name: immich
                 login: true
